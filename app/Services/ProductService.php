@@ -54,7 +54,8 @@ public function createProduct(Request $request)
 {
 
      $validator=validator::make($request->all(),[
-            'price' => 'required|decimal:2' 
+            'price' => 'required|decimal:2' ,
+            'image'=>'nullable|image'
         ]);
         
 

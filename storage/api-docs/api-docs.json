@@ -16,7 +16,7 @@
                 "tags": [
                     "Products"
                 ],
-                "operationId": "dea55e1199c799e1f038a20c65562a70",
+                "operationId": "21b8f1d2e5d4e78e04b1ea237681bbea",
                 "responses": {
                     "200": {
                         "description": "Get All Products"
@@ -34,7 +34,7 @@
                 "tags": [
                     "Products"
                 ],
-                "operationId": "c4f857f51698a20443d6ca38d6ff1302",
+                "operationId": "efc4368e3f975f6a668b8bad2110920c",
                 "parameters": [
                     {
                         "name": "id",
@@ -66,7 +66,7 @@
                 ],
                 "summary": "Create a product by ID",
                 "description": "Store a newly created resource in storage.",
-                "operationId": "717f35e0aa760ea195854f380d99b361",
+                "operationId": "ee782c1f8c91c3979622231cfbd04401",
                 "requestBody": {
                     "required": true,
                     "content": {
@@ -78,6 +78,9 @@
                                     },
                                     "price": {
                                         "type": "number"
+                                    },
+                                    "image": {
+                                        "type": "file"
                                     },
                                     "category_id": {
                                         "type": "integer"
@@ -123,7 +126,7 @@
                 ],
                 "summary": "Update a product by ID",
                 "description": "Update the specified resource in storage.",
-                "operationId": "737accf118bdf8385bd0bcb2d22ae78c",
+                "operationId": "8cf4ccdd0c2def69d1ef0ce3e9fa64b9",
                 "parameters": [
                     {
                         "name": "id",
@@ -191,7 +194,7 @@
                 ],
                 "summary": "Delete a product by ID",
                 "description": "Remove the specified resource from storage.",
-                "operationId": "85f2b7cade133998880a2b0603e22b12",
+                "operationId": "817a4ef91b389b22d04d6024ab3e0c7e",
                 "parameters": [
                     {
                         "name": "id",
@@ -237,7 +240,7 @@
                     "Auth"
                 ],
                 "summary": "Get CSRF token",
-                "operationId": "db80c73342c0abb67e50761a11c6f96a",
+                "operationId": "096427a4ae806a7c6c5c29277456ffb7",
                 "responses": {
                     "200": {
                         "description": "Returns CSRF token",
@@ -249,6 +252,75 @@
                             }
                         }
                     }
+                }
+            }
+        },
+        "/api/v2/getAllProduct": {
+            "get": {
+                "tags": [
+                    "Products"
+                ],
+                "operationId": "00e0054e2296acd352eedda6fa8dbfcb",
+                "responses": {
+                    "200": {
+                        "description": "Get All Products"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "api\\login": {
+            "post": {
+                "tags": [
+                    "Users"
+                ],
+                "summary": "Login API",
+                "operationId": "5fa35192926b7acfb09aeb367043aff3",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "email": {
+                                        "type": "string"
+                                    },
+                                    "password": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "responsse",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "logged in successfully"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "not found"
+                    }
+                },
+                "security": {
+                    "bearerAuth": {}
                 }
             }
         },
@@ -321,6 +393,10 @@
         {
             "name": "Auth",
             "description": "Auth"
+        },
+        {
+            "name": "Users",
+            "description": "Users"
         }
     ]
 }

@@ -1,13 +1,15 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Api\V1;
 
+use App\Http\Controllers\Controller;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use App\Http\Requests\StoreProductRequest;
 use App\Http\Requests\UpdateProductRequest;
 use App\Http\Resources\UpdateProductResource;
 use App\Services\ProductService;
+use Illuminate\Support\Facades\Auth;
 use OpenApi\Attributes as OA;
 
 use function PHPSTORM_META\type;
@@ -97,6 +99,7 @@ class ProductController extends Controller
                 properties:[
                    new OA\Property(property:'name',type:'string'),
                    new OA\Property(property:'price',type:'number'),
+                   new OA\Property(property:'image',type:'file'),
                    new OA\Property(property:'category_id',type:'integer'),
                 ]
 
@@ -116,6 +119,7 @@ class ProductController extends Controller
     )]
     public function store(StoreProductRequest $request)
     {
+
         return  $this->productService->store($request);
     }
 

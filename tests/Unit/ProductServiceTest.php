@@ -3,7 +3,7 @@
 namespace Tests\Unit;
 
 use Tests\TestCase;
-use App\Http\Controllers\ProductController;
+use App\Http\Controllers\Api\V1\ProductController;
 use App\Services\ProductService;
 use Illuminate\Http\Request;
 use Mockery;

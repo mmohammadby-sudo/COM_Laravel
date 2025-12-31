@@ -10,7 +10,7 @@ class Product extends Model
     use HasFactory;
 
 
-        protected $fillable=['name','category_id','price'];
+        protected $fillable=['name','category_id','image','price'];
 
         public function category(){
             return $this->belongsTo(Product::class);

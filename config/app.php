@@ -53,6 +53,7 @@ return [
     */
 
     'url' => env('APP_URL', 'http://localhost'),
+    'frontend_url' => env('APP_FRONTEND_URL', 'http://localhost:3000'),
 
     /*
     |--------------------------------------------------------------------------
@@ -79,6 +80,7 @@ return [
     */
 
     'locale' => env('APP_LOCALE', 'en'),
+    'available_locales'=>['ar','en'],
 
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
 

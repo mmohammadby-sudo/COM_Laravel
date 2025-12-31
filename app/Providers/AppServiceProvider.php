@@ -6,6 +6,7 @@ use Illuminate\Support\ServiceProvider;
 use App\Repositories\ProductRepository;
 use App\Repositories\Interface\IProductRepository;
 use App\Services;
+use Illuminate\Support\Facades\Gate;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -24,6 +25,18 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        Gate::define('viewAllUsers',function($user){
+            return $user->userType==='admin';
+        });  
+    
+
+
+  
+        Gate::define('canEditProfile',function($user,$userEmail)
+    {
+        return strtoupper($user->email)=== strtoupper($userEmail);
+    });
+    
+    
     }
 }
